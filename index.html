@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Şafak Düvenci</title>
+<meta name="claude:search" content="Portfolio website of Şafak Düvenci, a 3D, VFX, animation and AI film artist in Istanbul. Visitors drag across frames to peel a render back to wireframe or a finished shot back to its green screen plate, scrub a car breakdown by chapter, and play the films. Big expanded type on full-width bands of colour taken from each project.">
+<meta name="description" content="3D, VFX, animation and AI film by Şafak Düvenci, Istanbul.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="f/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(f/archivo-latin-standard-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(f/archivo-latin-ext-standard-normal.woff2) format('woff2');unicode-range:U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+1E9E,U+20BA}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(f/archivo-latin-standard-italic.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(f/archivo-latin-ext-standard-italic.woff2) format('woff2');unicode-range:U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+1E9E,U+20BA}
+:root{color-scheme:dark;--wall:#04130e;--green:#0b4232;--sign:#f7e3c8;--clay:#aeaaa5;--ink:#0b1712;--blue:#1230b8;--red:#c9152a;--teal:#143b3f;--sand:#dfc8a5;--moss:#8d9d26;--orange:#f57f1e;--pad:clamp(20px,4.2vw,76px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--sign);font:400 clamp(17px,1.32vw,21px)/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img,video,canvas{display:block;width:100%}
+h1,h2,h3{font-stretch:125%;font-weight:900;line-height:1;margin:0;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(40px,7.2vw,124px)}h3{font-size:clamp(26px,3vw,48px);line-height:1.06}
+p{margin:0;max-width:34em;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section{padding:clamp(80px,11vw,190px) 0}
+.in{padding-inline:max(var(--pad),calc((100vw - 1760px)/2))}
+@media(min-aspect-ratio:2/1){.peel,.film,.scrub,section>video{max-height:92svh;width:auto;margin-inline:auto}}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(28px,6vw,110px);align-items:end;margin-bottom:clamp(40px,5vw,84px)}
+.head p+p{margin-top:1em}
+.sub{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px clamp(28px,6vw,110px);align-items:end;margin:clamp(80px,10vw,170px) 0 clamp(26px,2.6vw,44px)}
+@media(max-width:820px){.head,.sub{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* a frame you can drag apart */
+.peel{position:relative;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:#000}
+.peel .ly{position:absolute;inset:0}
+.peel .ly img,.peel canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.peel .cut{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;transform-origin:50% 50%;pointer-events:none}
+.peel b{position:absolute;bottom:clamp(12px,1.9vw,30px);left:0;font-stretch:125%;font-weight:900;font-style:italic;font-size:clamp(14px,1.75vw,30px);line-height:1;letter-spacing:-.01em;white-space:nowrap;pointer-events:none}
+.peel input{position:absolute;inset:auto 0 0 0;width:100%;height:44px;margin:0;opacity:0;pointer-events:none}
+.peel:has(input:focus-visible){outline:3px solid #fff;outline-offset:4px}
+
+/* film with a play button */
+.film{position:relative;background:#000}
+.film video{height:100%;object-fit:cover}
+.film button{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;padding:clamp(14px,2.2vw,36px)}
+.film button span{display:flex;align-items:center;gap:.7em;background:var(--sign);color:var(--ink);font-stretch:112%;font-weight:700;padding:.72em 1.15em;transition:background .2s,color .2s}
+.film button:hover span{background:var(--red);color:#fff}
+@media(max-width:560px){.film button{padding:10px}.film button span{font-size:15px;padding:.5em .8em}}
+.film svg{width:.85em;height:.95em;fill:currentColor}
+</style>
+</head>
+<body>
+
+<style>
+#top{padding:0;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;background:var(--wall)}
+#top nav{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.6vw,44px);padding-block:14px;font-weight:500}
+#top nav a{text-decoration:none;padding:10px 0}#top nav a:hover{text-decoration:underline}#top nav a:last-child{margin-left:auto}
+#top .t{display:grid;grid-template-columns:max-content minmax(0,22em);justify-content:space-between;align-items:end;gap:18px 40px;padding-block:clamp(14px,2vh,34px) clamp(22px,3.4vh,44px)}
+h1{font-size:clamp(38px,6.5vw,140px);white-space:nowrap}
+#top .peel{aspect-ratio:7/3;width:100%;max-height:72svh}#top .peel img{object-position:50% 88%}
+@media(max-width:1000px){#top .t{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#top{min-height:0}#top .t{padding-bottom:34px}#top .peel{aspect-ratio:4/3;max-height:none}#top .peel img{object-position:55% 50%}h1{font-size:12.2vw;white-space:normal}#top nav a:last-child{margin-left:0}}
+</style>
+<header id="top">
+  <div class="in">
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#bigego">BIG EGO</a><a href="#ssport">S Sport Plus</a><a href="#contact">Contact</a></nav>
+    <div class="t"><h1>Şafak Düvenci</h1><p>I make 3D, VFX, animation and AI films in Istanbul. Drag across the car to see how it was built.</p></div>
+  </div>
+  <div class="peel" data-peel="hero" data-at=".46">
+    <div class="ly"><img src="m/hero-final.jpg" alt="Emerald green Fiat 126 in profile in front of a large lit 126 sign"><b style="color:#f7e3c8">Final</b></div>
+    <div class="ly"><img src="m/hero-light.jpg" alt=""><b style="color:#f7e3c8">Lighting</b></div>
+    <div class="ly"><img src="m/hero-clay.jpg" alt=""><b style="color:#0b1712">Clay</b></div>
+    <div class="ly"><img src="m/hero-wire.jpg" alt=""><b style="color:#d8efe2">Wireframe</b></div>
+    <input type="range" min="0" max="1000" value="460" aria-label="Peel the render back from final to wireframe">
+  </div>
+</header>
+
+<main>
+<style>
+#work{background:var(--clay);color:var(--ink)}
+#work .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 40px;margin-bottom:clamp(28px,3.4vw,56px)}
+.fil{display:flex;flex-wrap:wrap;gap:4px clamp(16px,1.8vw,30px)}
+.fil button{padding:10px 0;font-weight:600;font-stretch:112%;opacity:.62}
+.fil button:hover{opacity:1}.fil button[aria-pressed=true]{opacity:1;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.3em}
+#wall{display:flex;flex-wrap:wrap;gap:clamp(26px,2.6vw,44px) clamp(10px,1vw,18px)}
+#wall a{--h:clamp(170px,23vw,430px);flex:var(--r) 1 calc(var(--r)*var(--h)*.8);max-width:calc(var(--r)*var(--h)*1.5);text-decoration:none}
+#wall a[hidden]{display:none}
+#wall .p{aspect-ratio:var(--r);overflow:hidden;background:#0003}
+#wall .p>*{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#wall a:hover .p>*{transform:scale(1.04)}
+#wall strong{display:block;font-stretch:118%;font-weight:800;margin-top:12px;line-height:1.2}
+#wall small{font-size:max(15px,.84em);display:block}
+@media(max-width:560px){#wall a{flex:1 1 100%;max-width:none}#wall a.half{flex:1 1 40%}}
+</style>
+<section id="work">
+  <div class="in">
+    <div class="bar"><h2>Work</h2><div class="fil" role="group" aria-label="Filter work"></div></div>
+    <div id="wall"></div>
+  </div>
+</section>
+
+<style>
+#bigego{background:var(--green)}
+#bigego .film{aspect-ratio:7/3}
+.scrub{position:relative;aspect-ratio:7/3;touch-action:pan-y;cursor:ew-resize;background:#0c0c0b}
+.scrub video{height:100%;object-fit:cover;pointer-events:none}
+.now{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 40px;margin:clamp(22px,2.4vw,40px) 0 clamp(14px,1.4vw,24px)}
+.now strong{font-stretch:125%;font-weight:900;font-style:italic;font-size:clamp(30px,5vw,84px);line-height:1;letter-spacing:-.02em}
+.now span{font-stretch:112%;font-weight:600;font-size:clamp(20px,2.3vw,38px)}
+.track{display:flex;gap:3px;height:44px;align-items:center;touch-action:pan-y;cursor:pointer}
+.track i{display:block;height:14px;background:#f7e3c838;position:relative;overflow:hidden}
+.track i::after{content:"";position:absolute;inset:0;background:var(--sign);transform-origin:0 0;transform:scaleX(var(--f,0))}
+.chs{display:flex;flex-wrap:wrap;gap:0 clamp(16px,1.9vw,32px);margin-top:6px}
+.chs button{padding:10px 0;opacity:.66;font-weight:500}.chs button:hover,.chs button[aria-current=true]{opacity:1}.chs button[aria-current=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em}
+.worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.worlds figure{margin:0;position:relative;overflow:hidden;aspect-ratio:16/9}
+.worlds video{position:absolute;inset:0;height:100%;object-fit:cover}
+.worlds figcaption{position:absolute;left:clamp(12px,1.6vw,28px);bottom:clamp(12px,1.6vw,26px);font-stretch:125%;font-weight:900;font-style:italic;font-size:clamp(17px,1.9vw,32px);line-height:1;text-shadow:0 0 18px #0008}
+@media(max-width:700px){.worlds figure{aspect-ratio:1}}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.shots video{aspect-ratio:7/3;object-fit:cover}
+@media(max-width:700px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="bigego">
+  <div class="in head">
+    <h2>BIG EGO</h2>
+    <div><p>A 20 second film about a very small car with a very high opinion of itself. I redesigned the Fiat 126 as an electric luxury car, built it part by part, then lit, animated and cut the film.</p><p>Personal project. Blender, Premiere Pro.</p></div>
+  </div>
+  <div class="film" data-film="ego-film"><video poster="m/ego-film.jpg" preload="none" playsinline></video><button><span><svg viewBox="0 0 12 14"><path d="M0 0 12 7 0 14z"/></svg>Play the film, 0:20</span></button></div>
+
+  <div class="in"><div class="sub"><h3>Taken apart</h3><p>Drag the picture or the bar. Every one of the 194 parts flies off and finds its way back.</p></div></div>
+  <div class="scrub" id="brk"><video data-scrub="m/ego-breakdown.mp4" poster="m/ego-breakdown.jpg" muted loop playsinline preload="none" aria-label="Breakdown of the BIG EGO car from wireframe to final render"></video></div>
+  <div class="in">
+    <div class="now" aria-live="off"><strong></strong><span></span></div>
+    <div class="track" id="trk"></div>
+    <div class="chs"></div>
+  </div>
+
+  <div class="in"><div class="sub"><h3>One car, four worlds</h3><p>The same car, seen from above, in each of the sets I built for it.</p></div></div>
+  <div class="worlds">
+    <figure><video data-loop="m/ego-w1.mp4" poster="m/ego-w1.jpg"></video><figcaption>La Corsa</figcaption></figure>
+    <figure><video data-loop="m/ego-w2.mp4" poster="m/ego-w2.jpg"></video><figcaption>Riviera</figcaption></figure>
+    <figure><video data-loop="m/ego-w3.mp4" poster="m/ego-w3.jpg"></video><figcaption>Il Futuro</figcaption></figure>
+    <figure><video data-loop="m/ego-w4.mp4" poster="m/ego-w4.jpg"></video><figcaption>Teatro</figcaption></figure>
+  </div>
+
+  <div class="in"><div class="sub"><h3>Moving the sun</h3><p>Same hall, same camera. Only the opening in the roof changes. Drag to switch between the two.</p></div></div>
+  <div class="peel" data-peel data-at=".5" style="aspect-ratio:7/3">
+    <div class="ly"><img loading="lazy" src="m/light-beams.jpg" alt="Car in a concrete hall striped by sunlight"><b style="color:#fff">Beams</b></div>
+    <div class="ly"><img loading="lazy" src="m/light-slit.jpg" alt=""><b style="color:#fff">Slit</b></div>
+    <input type="range" min="0" max="1000" value="500" aria-label="Compare the two lighting setups">
+  </div>
+
+  <div class="in"><div class="sub"><h3>Light study</h3><p>35 seconds in black. One light at a time finds the shape of the body.</p></div></div>
+  <video data-loop="m/ego-light.mp4" poster="m/ego-light.jpg" style="aspect-ratio:7/3;object-fit:cover"></video>
+
+  <div class="in"><div class="sub"><h3>Shot by shot</h3><p>Sixteen of the shots I rendered for the film.</p></div></div>
+  <div class="shots"></div>
+</section>
+
+<style>
+#ssport{background:var(--blue);color:#fff}
+#ssport .film{aspect-ratio:16/9}
+#cmp{position:relative}
+#cmp .peel,#cmp .scrub{aspect-ratio:16/9}
+.tabs{display:grid;align-items:start;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.8vw,14px);margin-top:clamp(12px,1.2vw,20px)}
+.tabs button{line-height:1.25;font-weight:600;font-stretch:108%}
+.tabs img{aspect-ratio:16/9;object-fit:cover;margin-bottom:9px;opacity:.6;transition:opacity .2s}
+.tabs button:hover img,.tabs button[aria-pressed=true] img{opacity:1}
+.tabs button[aria-pressed=true] img{outline:4px solid #fff}
+@media(max-width:700px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(28px,6vw,110px);align-items:end;margin-top:clamp(80px,10vw,170px)}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ssport">
+  <div class="in">
+    <div class="head">
+      <h2>S Sport Plus</h2>
+      <div><p>New season commercial. The presenter was filmed on green and blue. The skyline, the stadiums and the cage around him were made with AI and composited around his performance.</p><p>AI video and VFX. After Effects, Higgsfield, Premiere Pro.</p></div>
+    </div>
+    <div class="film" data-film="sport-film"><video poster="m/sport-film.jpg" preload="none" playsinline></video><button><span><svg viewBox="0 0 12 14"><path d="M0 0 12 7 0 14z"/></svg>Play the film, 0:56</span></button></div>
+    <div class="sub"><h3>Plate and final</h3><p id="cmpText"></p></div>
+    <div id="cmp"></div>
+    <div class="tabs" role="group" aria-label="Choose a shot"></div>
+    <div class="duo"><video data-loop="m/sport-punch.mp4" poster="m/sport-punch.jpg" style="aspect-ratio:16/9;object-fit:cover"></video><div><h3>The punch</h3><p style="margin-top:18px">Four seconds, extreme close-up. Watch the reflection in the eye as the glove arrives.</p></div></div>
+  </div>
+</section>
+
+<style>
+#anime{background:var(--red);color:#fff}
+#anime .film{aspect-ratio:1600/908}
+#anime .film button:hover span{background:var(--ink)}
+.strip{display:flex;gap:clamp(8px,1vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:clamp(20px,2.4vw,40px) var(--pad) 12px;scrollbar-color:#fff8 transparent}
+.strip img{flex:0 0 min(78vw,760px);aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start}
+</style>
+<section id="anime">
+  <div class="in">
+    <div class="head">
+      <h2>NewDay Anime</h2>
+      <div><p>The NewDay Filmworks crew as anime characters. They walk into the studio, square up, and throw everything they have into a single punch.</p><p>Animation. 45 seconds.</p></div>
+    </div>
+    <div class="film" data-film="anime-film"><video poster="m/anime-film.jpg" preload="none" playsinline></video><button><span><svg viewBox="0 0 12 14"><path d="M0 0 12 7 0 14z"/></svg>Play the film, 0:45</span></button></div>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Frames from NewDay Anime">
+    <img loading="lazy" src="m/anime-1.jpg" alt="Hands gripping a cinema camera"><img loading="lazy" src="m/anime-2.jpg" alt="Camera operator on a hoverboard throws someone across the floor"><img loading="lazy" src="m/anime-3.jpg" alt="Three crew members step out of glowing portals"><img loading="lazy" src="m/anime-4.jpg" alt="A giant glowing hand shatters a sheet of glass"><img loading="lazy" src="m/anime-5.jpg" alt="The crew charges behind a fist of blue and violet light"><img loading="lazy" src="m/anime-6.jpg" alt="The same fist made of fire">
+  </div>
+</section>
+
+<style>
+#ozgur{background:var(--teal);color:#e2ece8}
+#ozgur .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,18px);margin-top:clamp(8px,1vw,18px)}
+#ozgur .g img{aspect-ratio:16/9;object-fit:cover}
+@media(max-width:600px){#ozgur .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ozgur">
+  <div class="in">
+    <div class="head">
+      <h2>Özgür</h2>
+      <div><p>AI music video. A man walks through a flooded, peeling house and keeps finding a child in the next room. The cracked mirror is where the two of them meet.</p><p>AI film, VFX and edit. Premiere Pro.</p></div>
+    </div>
+    <video data-loop="m/ozgur.mp4" poster="m/ozgur.jpg" style="aspect-ratio:16/9"></video>
+    <div class="g"><img loading="lazy" src="m/oz1.jpg" alt="Empty room with covered furniture and a rocking horse"><img loading="lazy" src="m/oz7.jpg" alt="Child at a window seen through cracked glass"><img loading="lazy" src="m/oz13.jpg" alt="Flooded corridor with one lit door"></div>
+  </div>
+</section>
+
+<style>
+#shorts{background:var(--sand);color:#26160a}
+#shorts .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,22px)}
+#shorts figure{margin:0}#shorts figcaption{margin-top:10px}
+#shorts .pair img{aspect-ratio:16/9;object-fit:cover}#shorts .pair img[src*=board]{object-fit:contain;background:#535353}#shorts .pair img[src*=bulbboard]{background:#e6e6e6}
+.tall{margin-top:clamp(110px,13vw,220px)}
+@media(max-width:600px){#shorts .pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="shorts">
+  <div class="in" id="lights">
+    <div class="head">
+      <h2>Lights Out</h2>
+      <div><p>Animated short. A paper boat and a lighthouse share one stretch of water.</p><p>Animation and environment design. Blender. <a href="https://www.youtube.com/watch?v=qSPAXMhdoBk" target="_blank" rel="noopener">Watch it on YouTube</a></p></div>
+    </div>
+    <div class="peel" data-peel data-at=".5" style="aspect-ratio:16/9">
+      <div class="ly"><img loading="lazy" src="m/room.jpg" alt="Red and white lighthouse on a rock in a deep blue sea"><b style="color:#fff">Final</b></div>
+      <div class="ly"><img loading="lazy" src="m/sketch.jpg" alt=""><b style="color:#0b1712">Clay</b></div>
+      <input type="range" min="0" max="1000" value="500" aria-label="Compare the clay layout with the final render">
+    </div>
+    <div class="pair" style="margin-top:clamp(10px,1.2vw,22px)">
+      <figure><img loading="lazy" src="m/board.jpg" alt="Eight-panel hand-drawn storyboard"><figcaption>Storyboard, eight panels</figcaption></figure>
+      <figure><img loading="lazy" src="m/lights.jpg" alt="Lights Out title frame with paper boat and lighthouse"><figcaption>Title frame</figcaption></figure>
+    </div>
+  </div>
+  <div class="in tall" id="bulb">
+    <div class="head">
+      <h2>The Bulb</h2>
+      <div><p>Graduation short. Every six months someone has to climb the tower and change the light bulb.</p><p>Story, characters and environment. <a href="https://www.youtube.com/watch?v=MqhSaht1EpQ" target="_blank" rel="noopener">Watch it on YouTube</a></p></div>
+    </div>
+    <img loading="lazy" src="m/bulb1.jpg" alt="Wooden house beside a tall metal tower in the desert">
+    <div class="pair" style="margin-top:clamp(10px,1.2vw,22px)">
+      <figure><img loading="lazy" src="m/bulb.jpg" alt="The same house and tower on a dark, foggy night"><figcaption>The same place at night</figcaption></figure>
+      <figure><img loading="lazy" src="m/bulbboard.jpg" alt="Development board with character studies, storyboard and lighting tests"><figcaption>Character studies, boards and first lighting tests</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+#worlds{background:var(--moss);color:#0f1405;padding-top:0}
+#somar{position:relative;background:#050a03}
+#somar img{aspect-ratio:21/10;object-fit:cover;object-position:50% 30%}
+#worlds .head{padding-top:clamp(50px,6vw,100px)}
+.mix{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(44px,5vw,90px) clamp(12px,1.6vw,30px);align-items:end}
+.mix figure{margin:0}.mix img,.mix video{object-fit:cover}
+.mix strong{display:block;font-stretch:125%;font-weight:900;font-size:clamp(22px,2.2vw,36px);line-height:1.1;margin:16px 0 4px;letter-spacing:-.015em}
+@media(max-width:700px){.mix figure{grid-column:span 12!important}.mix .h{grid-column:span 6!important}}
+</style>
+<section id="worlds">
+  <div id="somar"><img loading="lazy" src="m/somar.jpg" alt="Somar, a green creature with huge ears and a tiny crown, staring from a fern forest"></div>
+  <div class="in">
+    <div class="head"><h2>Characters and places</h2><p>Somar, above, wears a crown so small you might miss it. The rest are places and people I built to try something out: a rainstorm, a searchlight, a drawing that breathes.</p></div>
+    <div class="mix">
+      <figure style="grid-column:span 8"><video data-loop="m/rain.mp4" poster="m/rain.jpg" style="aspect-ratio:16/9"></video><strong>Rainfall</strong>3D animation</figure>
+      <figure style="grid-column:span 4"><video data-loop="m/robot.mp4" poster="m/robot.jpg" style="aspect-ratio:4/5"></video><strong>Robot</strong>Animation</figure>
+      <figure class="h" style="grid-column:span 3"><video data-loop="m/loop.mp4" poster="m/loop.jpg" style="aspect-ratio:2/3"></video><strong>The Waiting Dayı</strong>Hand-drawn loop</figure>
+      <figure class="h" style="grid-column:span 3"><video data-loop="m/loop2.mp4" poster="m/loop2.jpg" style="aspect-ratio:2/3"></video><strong>The Judging Dayı</strong>Hand-drawn loop</figure>
+      <figure style="grid-column:span 6"><img loading="lazy" src="m/gemi.jpg" alt="Container ship in a night storm, searchlight cutting the rain" style="aspect-ratio:16/9"><strong>Open Water</strong>Environment design</figure>
+      <figure style="grid-column:span 7"><video data-loop="m/barn.mp4" poster="m/barn.jpg" style="aspect-ratio:16/9"></video><strong>Bard Forest</strong>Unreal Engine environment, graded in DaVinci Resolve</figure>
+      <figure style="grid-column:span 5"><img loading="lazy" src="m/detail.jpg" alt="Close-up of Somar's eyes and brow spikes" style="aspect-ratio:2/1"><strong>Somar, close up</strong>3D character design</figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#contact{background:var(--orange);color:#281000;padding-bottom:clamp(28px,3vw,50px);overflow:hidden}
+#contact .mail{display:inline-block;font-stretch:118%;font-weight:800;font-size:clamp(19px,3.4vw,58px);line-height:1.15;letter-spacing:-.02em;margin:clamp(26px,3vw,52px) 0 0;overflow-wrap:anywhere}
+#contact .car{width:min(1060px,86%);margin:clamp(30px,2vw,40px) 0 0 auto}
+#contact .lk{display:flex;flex-wrap:wrap;gap:6px 34px;border-top:3px solid;padding-top:18px}
+#contact .lk a{padding:6px 0}
+</style>
+<footer id="contact" style="padding-top:clamp(80px,10vw,170px)">
+  <div class="in">
+    <div class="head" style="margin-bottom:0"><h2>Let’s build something</h2><p>I’m a 3D artist and motion designer in Istanbul. I work on commercials, music videos and animated shorts, from the first model to the final cut.</p></div>
+    <a class="mail" href="mailto:mustafaduvenci@icloud.com">mustafaduvenci@icloud.com</a>
+    <img class="car" src="m/blueprint.png" loading="lazy" alt="Line drawing of the BIG EGO car">
+    <div class="lk"><a href="https://www.artstation.com/safuk" target="_blank" rel="noopener">ArtStation</a><a href="https://www.youtube.com/watch?v=jrJtd-Izb8M" target="_blank" rel="noopener">Blender showreel</a><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* ---------- data: edit here to add work ---------- */
+// id to jump to, title, type, tags, shape (width / height), video or image
+const wall=[
+ ['bigego','BIG EGO','3D film',['3D','Animation'],7/3,'t-ego.mp4'],
+ ['ssport','S Sport Plus','Commercial, AI and VFX',['VFX','AI'],16/9,'t-sport.mp4'],
+ ['anime','NewDay Anime','Animated short',['Animation'],16/9,'t-anime.mp4'],
+ ['ozgur','Özgür','AI music video',['AI','VFX'],16/9,'t-ozgur.mp4'],
+ ['lights','Lights Out','Animated short',['3D','Animation'],16/9,'lights.jpg'],
+ ['worlds','Somar','Character design',['3D'],1.3,'somar.jpg'],
+ ['bulb','The Bulb','Graduation short',['3D','Animation'],16/9,'bulb1.jpg'],
+ ['worlds','Rainfall','3D animation',['3D','Animation'],16/9,'t-rain.mp4'],
+ ['worlds','Robot','Animation',['3D','Animation'],.8,'robot.mp4'],
+ ['worlds','The Judging Dayı','Hand-drawn loop',['Animation'],.8,'loop2.mp4'],
+ ['worlds','The Waiting Dayı','Hand-drawn loop',['Animation'],.8,'loop.mp4'],
+ ['worlds','Open Water','Environment',['3D'],16/9,'gemi.jpg'],
+ ['worlds','Bard Forest','Unreal Engine environment',['3D'],16/9,'t-barn.mp4']];
+// start second, name, detail (as printed in the breakdown itself)
+const chapters=[[0,'Wireframe','56,257 quads'],[4,'Clay','4.9 million polygons'],[6.7,'Materials','35 shaders'],[9.6,'Exploded','194 parts'],[12,'Headlamp','7 layers'],[13.6,'Wheel','9 parts'],[15.3,'Interior','95 parts'],[17.5,'Assembly','194 parts, back together'],[20.75,'Lighting','6 lights, one by one'],[24.95,'La Corsa','World 1 of 3'],[27.45,'Riviera','World 2 of 3'],[29.95,'Il Futuro','World 3 of 3'],[32.45,'Final','Back in the studio']],total=36.5;
+// name, file, kind: pair = plate stacked over final, wipe = the wipe is in the clip
+const shots=[
+ ['The waiter','pair-waiter','pair','Filmed against a green wall with tracking marks. The skyline is not there. Drag to put it back.'],
+ ['The table','pair-table','pair','The table is real, and so is the man. The floor he sits on is not.'],
+ ['The mirrors','pair-mirrors','pair','The mirrors and chair were on set. The room, its light and its colour came afterwards.'],
+ ['The chair','sport-chair','wipe','One camera move, from straight overhead to eye level. Drag to run it at your own speed.'],
+ ['The living room','sport-living','wipe','A chair and a side table on green become a sunlit room. Drag to run the shot.'],
+ ['The cage','sport-cage','wipe','Two set-ups on blue, crew still in frame, become a packed arena. Drag to run the shot.']];
+
+/* ---------- loading and playing video only when it is on screen ---------- */
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);arm(e.target)}}),{rootMargin:'900px 0px'});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.on=e.isIntersecting;v.on&&!v.hold&&!calm?v.play().catch(()=>{}):v.pause()}),{threshold:.05});
+async function arm(v){
+  if(v.dataset.scrub){ // held in memory so that dragging is instant
+    try{if(location.protocol==='file:')throw 0;const r=await fetch(v.dataset.scrub);if(!r.ok)throw 0;v.src=URL.createObjectURL(await r.blob())}
+    catch{v.src=v.dataset.scrub}
+  }else v.src=v.dataset.loop;
+  if(v.on&&!v.hold&&!calm)v.play().catch(()=>{});
+}
+function watch(v){v.muted=v.loop=v.playsInline=true;v.preload='auto';near.observe(v);seen.observe(v)}
+
+/* ---------- peel: drag a slanted cut across aligned layers ---------- */
+const SL=.137; // half of the slant, as a share of height, same angle as the cuts in the breakdown film
+function peel(el){
+  const layers=$$('.ly',el),n=layers.length,inp=$('input',el),cuts=[];
+  for(let k=1;k<n;k++){const c=document.createElement('div');c.className='cut';el.append(c);cuts.push(c)}
+  let w=1,h=1,to=n>2&&innerWidth<600?.58:+el.dataset.at,at=to,raf=0,touched=false;
+  function draw(){
+    const s=SL*h,gap=n>2?Math.min(w*(w<600?.25:.2),330):0,span=w+2*s+gap*(n-2),lead=-s-gap*(n-2)+at*span,x=[];
+    for(let k=1;k<n;k++){ // layer k covers everything left of its cut; the last layer is leftmost
+      const c=lead+gap*(n-1-k);x[k]=c;
+      layers[k].style.clipPath=`polygon(-1px 0,${c+s}px 0,${c-s}px 100%,-1px 100%)`;
+      cuts[k-1].style.transform=`translateX(${c-1}px) skewX(${-Math.atan(2*SL)}rad)`;
+    }
+    layers.forEach((l,k)=>{const b=$('b',l),left=k<n-1?x[k+1]-s:-1e9;b.style.transform=`translateX(${Math.max(left,0)+clamp(w*.02,14,32)}px)`});
+  }
+  function tick(){at+=(to-at)*.16;if(Math.abs(to-at)<.0006){at=to;raf=0}else raf=requestAnimationFrame(tick);draw()}
+  function go(v){to=clamp(v,0,1);inp.value=to*1000;if(calm){at=to;draw()}else if(!raf)raf=requestAnimationFrame(tick)}
+  const from=e=>{touched=true;const r=el.getBoundingClientRect();go((e.clientX-r.left)/r.width*1.06-.03)};
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')from(e)});
+  el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)from(e)});
+  inp.addEventListener('input',()=>{touched=true;go(inp.value/1000)});
+  new ResizeObserver(()=>{w=el.clientWidth;h=el.clientHeight;draw()}).observe(el);
+  if(el.dataset.peel==='hero'&&!calm){ // opening move: fully wireframe, then the cuts travel in
+    const end=to,t0=performance.now()+500;at=to=1;
+    const intro=t=>{if(touched)return;const p=clamp((t-t0)/2600,0,1),q=1-Math.pow(1-p,4);at=to=1+(end-1)*q;draw();if(p<1)requestAnimationFrame(intro)};
+    requestAnimationFrame(intro);
+  }
+}
+$$('[data-peel]').forEach(peel);
+
+/* ---------- scrub: drag across a video to run it ---------- */
+function scrub(v,el,onstart){
+  let goal=null,down=false,sx=0,st=0;
+  const seek=()=>{if(goal!==null&&!v.seeking&&v.readyState>0){const g=goal;goal=null;if(Math.abs(g-v.currentTime)>.01)v.currentTime=g}};
+  v.addEventListener('seeked',seek);
+  const api={to(t){goal=clamp(t,0,(v.duration||0)-.03);seek()},hold(){v.hold=true;v.pause()},free(){v.hold=false;if(v.on&&!calm)v.play().catch(()=>{})}};
+  el.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;st=v.currentTime;api.hold();try{el.setPointerCapture(e.pointerId)}catch{}});
+  el.addEventListener('pointermove',e=>{if(down)api.to(st+(e.clientX-sx)/el.clientWidth*(v.duration||0)*Math.min(1,14/(v.duration||1)+.25))});
+  for(const x of['pointerup','pointercancel'])el.addEventListener(x,()=>{if(down){down=false;api.free()}});
+  return api;
+}
+
+/* ---------- BIG EGO breakdown ---------- */
+{
+  const v=$('#brk video'),api=scrub(v,$('#brk')),trk=$('#trk'),chs=$('.chs'),nm=$('.now strong'),dt=$('.now span');let cur=-1,down=false;
+  trk.innerHTML=chapters.map((c,i)=>`<i style="flex:${(chapters[i+1]?.[0]??total)-c[0]}"></i>`).join('');
+  chs.innerHTML=chapters.map(c=>`<button>${c[1]}</button>`).join('');
+  const bars=[...trk.children],btn=[...chs.children];
+  const show=()=>{const t=v.currentTime;let k=0;chapters.forEach((c,i)=>{const end=chapters[i+1]?.[0]??total;bars[i].style.setProperty('--f',clamp((t-c[0])/(end-c[0]),0,1));if(t>=c[0]-.02)k=i});
+    if(k!==cur){cur=k;nm.textContent=chapters[k][1];dt.textContent=chapters[k][2];btn.forEach((b,i)=>b.setAttribute('aria-current',i===k))}};
+  const loop=()=>{if(v.on)show();requestAnimationFrame(loop)};show();requestAnimationFrame(loop);
+  btn.forEach((b,i)=>b.onclick=()=>{api.to(chapters[i][0]+.05);setTimeout(show,120)});
+  const at=e=>{const r=trk.getBoundingClientRect();api.to((e.clientX-r.left)/r.width*total)};
+  trk.addEventListener('pointerdown',e=>{down=true;api.hold();at(e);try{trk.setPointerCapture(e.pointerId)}catch{}});
+  trk.addEventListener('pointermove',e=>{if(down)at(e)});
+  for(const x of['pointerup','pointercancel'])trk.addEventListener(x,()=>{if(down){down=false;api.free()}});
+  watch(v);
+}
+
+/* ---------- S Sport: plate against final ---------- */
+{
+  const box=$('#cmp'),tabs=$('.tabs');let stop=()=>{};
+  function open(i){
+    stop();const [name,file,kind,text]=shots[i];$('#cmpText').textContent=text;box.replaceChildren();
+    [...tabs.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+    const v=document.createElement('video');v.dataset.scrub=`m/${file}.mp4`;v.setAttribute('aria-label',name);
+    if(kind==='wipe'){
+      const s=document.createElement('div');s.className='scrub';v.poster=`m/${file}.jpg`;s.append(v);box.append(s);scrub(v,s);
+    }else{ // one file holds both pictures, plate above and final below, so they can never drift apart
+      const p=document.createElement('div');p.className='peel';p.dataset.at='.5';
+      p.innerHTML=`<div class="ly"><img src="m/${file}.jpg" alt="${name}, finished shot"><canvas></canvas><b style="color:#fff">Final</b></div><div class="ly"><canvas></canvas><b style="color:#fff">Plate</b></div><input type="range" min="0" max="1000" value="500" aria-label="Compare the plate with the final shot">`;
+      v.style.cssText='position:absolute;width:2px;height:2px;opacity:0;pointer-events:none';p.prepend(v);box.append(p);
+      const [a,b]=$$('canvas',p),ca=a.getContext('2d'),cb=b.getContext('2d');let live=true,last=-1;
+      stop=()=>{live=false};
+      const paint=()=>{if(!live)return;if(v.readyState>1&&v.currentTime!==last){last=v.currentTime;const W=v.videoWidth,H=v.videoHeight/2;if(a.width!==W){a.width=b.width=W;a.height=b.height=H}ca.drawImage(v,0,H,W,H,0,0,W,H);cb.drawImage(v,0,0,W,H,0,0,W,H)}requestAnimationFrame(paint)};
+      paint();peel(p);
+    }
+    watch(v);
+  }
+  tabs.innerHTML=shots.map(s=>`<button><img loading="lazy" src="m/${s[1]}.jpg" alt="">${s[0]}</button>`).join('');
+  [...tabs.children].forEach((b,i)=>b.onclick=()=>open(i));open(0);
+}
+
+/* ---------- wall, shots, films ---------- */
+const wl=$('#wall');
+wl.innerHTML=wall.map(([id,t,k,,r,f])=>`<a href="#${id}" class="${t.includes('Dayı')?'half':''}" style="--r:${r.toFixed(3)}"><div class="p">${f.endsWith('mp4')?`<video data-loop="m/${f}" poster="m/${f.replace('mp4','jpg')}"></video>`:`<img loading="lazy" src="m/${f}" alt="">`}</div><strong>${t}</strong><small>${k}</small></a>`).join('');
+const fil=$('.fil');
+['All','3D','VFX','Animation','AI'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',!i);b.onclick=()=>{$$('button',fil).forEach(x=>x.setAttribute('aria-pressed',x===b));[...wl.children].forEach((a,k)=>a.hidden=i>0&&!wall[k][3].includes(t))};fil.append(b)});
+$('.shots').innerHTML=Array.from({length:16},(_,i)=>`<video data-loop="m/shot-${i+1}.mp4" poster="m/shot-${i+1}.jpg"></video>`).join('');
+$$('video[data-loop]').forEach(watch);
+$$('.film').forEach(f=>{const v=$('video',f),b=$('button',f);b.onclick=()=>{b.hidden=true;b.style.display='none';v.src=`m/${f.dataset.film}.mp4`;v.controls=true;v.play().catch(()=>{});v.focus()};
+  v.onplay=()=>$$('.film video').forEach(o=>o!==v&&o.pause())});
+}
+</script>
+</body>
+</html>
